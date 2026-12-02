@@ -1,0 +1,25 @@
+/* 2026-11-27 승인된 동물·숲·UI 공통 그림체. */
+:root{--approved-ink:#60350e;--approved-paper:#fff0d5}
+.items button,.controls button,.home>button,.home-menu button,.modes button,.sheet-actions button,#pausePanel button,.icon-button,#settings button,#news button,#records button,#offer #refreshCards{
+ background:transparent url('assets/art/approved/wood-button.webp') center/100% 100% no-repeat!important;
+ border:0!important;border-radius:999px!important;color:var(--approved-ink)!important;box-shadow:none!important;text-shadow:none!important;
+}
+.items button:before,.items button:after,.controls button:before,.controls button:after,.primary:after,.secondary:after,.home button:after,.sheet-actions button:after{display:none!important}
+.stats>div,.brand,#cap,.bag-summary{border:2px solid var(--approved-ink)!important;background:var(--approved-paper)!important;color:var(--approved-ink)!important;box-shadow:none!important;text-shadow:none!important}
+.stats>div:after,.brand:after{border-color:#c28b46!important}
+.stats strong,.stats span,#rankStatus{color:var(--approved-ink)!important;text-shadow:none!important}
+dialog,html[data-theme=dark] dialog,#records,#news,#settings{background:var(--approved-paper)!important;color:var(--approved-ink)!important;border:3px solid var(--approved-ink)!important;border-radius:24px!important;box-shadow:none!important}
+dialog .sheet{background:transparent!important;color:var(--approved-ink)!important}
+dialog .sheet:before{border:1px dashed #c28b46;border-radius:17px;inset:6px}
+#settings summary,.collection-card,.record-cards section,.achievement-grid>div{border-color:#9e6b30!important;color:var(--approved-ink)!important;background:#fff0d5!important;box-shadow:none!important}
+.achievement-grid>[data-earned=true]{background:#dde9a9!important}
+#toastArea #toast{border:2px solid var(--approved-ink);background:var(--approved-paper);border-radius:12px}
+.ground-path{opacity:1;filter:none;left:30%;width:40%;object-fit:contain}.landmark{filter:none;background:none;width:72px;height:60px}
+html[data-theme=dark] .ground-path,html[data-theme=dark] .landmark{filter:brightness(.6)}
+html[data-theme=dark] .stats>div,html[data-theme=dark] .brand,html[data-theme=dark] #cap,html[data-theme=dark] .bag-summary{background:#5b6645!important;color:#fff0d5!important}
+html[data-theme=dark] .stats strong,html[data-theme=dark] .stats span,html[data-theme=dark] #rankStatus{color:#fff0d5!important}
+.animal[data-pose=approved] .animal-face-effects,.animal[data-pose=approved] .nap-wet{visibility:hidden}
+
+/* #156 2026-12-01: 보상 카드는 세로로 긴 모양이라 나무판 그림을 늘리지 않고 종이 카드로 그린다. */
+.reward-panel .offer-cards button,html[data-theme=dark] .reward-panel .offer-cards button{background:var(--approved-paper)!important;border:2px solid var(--approved-ink)!important;border-radius:18px!important;box-shadow:none!important;color:var(--approved-ink)!important;height:160px!important;padding:12px 5px 14px!important;text-shadow:none!important}
+.reward-panel .offer-cards button:focus-visible,.reward-panel .offer-cards button[aria-pressed=true]{outline:3px solid #d08c27!important;outline-offset:-5px}

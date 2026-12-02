@@ -1,0 +1,105 @@
+/* 도트 원화의 경계를 보존한다. 동물 크기와 한 줄 배치는 기존 규칙을 따른다. */
+img,canvas,.app,button{image-rendering:pixelated}
+dialog,html[data-theme=dark] dialog,#records,#news,#settings,
+.stats>div,.brand,#cap,.bag-summary,.collection-card,.record-cards section,
+.achievement-grid>div,#toastArea #toast,.reward-panel .offer-cards button{
+ border-radius:2px!important;
+}
+dialog .sheet:before{border-radius:0}
+.background-creature,.background-creature:before,.background-creature:after{border-radius:0!important}
+.item-symbol{shape-rendering:crispEdges}
+
+/* 전면 도트 모드: 글꼴·모서리·명암을 같은 규칙으로 표시한다. 움직임은 부드럽게 둔다(2026-12-02, 끊김이 렉처럼 보여 제거). */
+@font-face{font-family:Galmuri11;src:url('assets/fonts/Galmuri11.woff2') format('woff2');font-weight:100 900;font-display:swap}
+:root,body,button,input,select,textarea,.forest-dialog,#result{font-family:Galmuri11,monospace!important;font-synthesis:none}
+*,*::before,*::after{border-radius:0!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;scroll-behavior:auto!important}
+button,select,input{letter-spacing:0}
+.items button{font-size:11px;padding:0 3px;gap:3px;white-space:nowrap}
+[data-font-size=large] .items button{font-size:13px}
+.controls button span{font-size:14px}
+#rankStatus{font-size:12px;line-height:1.5}
+.stats strong{line-height:1.2}.stats span{line-height:1.3}
+.result-time{font-size:14px!important;line-height:1.5!important;word-break:keep-all}
+[data-font-size=small] .result-time{font-size:12px!important}
+[data-font-size=large] .result-time{font-size:16px!important}
+dialog,.reward-panel,#pausePanel,#bagDrawer,.result-card,.rule-note,#guideItems,.result-time{background:#fff0d5!important;color:#51391f}
+dialog::backdrop,#shade{background:#18251eb3;backdrop-filter:none!important}
+dialog[open]{animation-duration:400ms}
+.next-tile,.after-tile,.slot.filled .tile-image,.wet{filter:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px dashed #805123;outline-offset:2px}
+button:active:not(:disabled){translate:0 2px;transform:none!important;scale:1!important}
+.item-symbol,.bag-flight,.next-group .animal,.dragon-near .slot,.stash-target .animal-visual,.next-tile.dragging{filter:none!important}
+[data-decoration] .animal-visual{filter:none}
+[data-decoration='4'] .animal-visual{filter:drop-shadow(2px 0 0 #67b95d)}
+[data-decoration='8'] .animal-visual{filter:drop-shadow(2px 0 0 #e6a0be)}
+[data-decoration='12'] .animal-visual{filter:drop-shadow(2px 0 0 #bcb3ed)}
+[data-decoration='16'] .animal-visual{filter:drop-shadow(2px 0 0 #ffd16a)}
+.glance-end .animal-visual,#next[data-looking=true] .animal-visual,.dragging{rotate:0deg!important}
+.next-tile.dragging .animal-visual{scale:var(--animal-scale);animation:pixel-dangle .4s ease-in-out infinite}
+.next-tile.held .animal-visual{animation:pixel-dangle .4s ease-in-out}
+.animal-body{mask-image:none}.animal-warp{display:none!important}
+.warp-ready .animal-pillow{visibility:visible}
+.animal-face-effects{animation:none}
+.nap-bubble{border:2px solid #659aab;background:#d5edf0;min-width:4px;min-height:4px;clip-path:polygon(25% 0,75% 0,75% 25%,100% 25%,100% 75%,75% 75%,75% 100%,25% 100%,25% 75%,0 75%,0 25%,25% 25%)}
+.nap-drool,.nap-drop{min-width:2px;background:#95cad8;box-shadow:2px 0 #d4f3f5!important}
+.nap-wet{background:#95cad8}
+[data-idle=yawn] .animal-face-effects:after{width:8%;height:8%;border:2px solid #ffd9a2;background:#694226}
+.dragon-breath{font-size:0;width:4px;height:4px;background:#f6cc6c;box-shadow:4px -4px #fff2bd,8px -8px #e2b46b!important}
+.merge-ring{border:2px solid var(--ring-color);background:transparent;animation:pixel-ring .6s ease-in-out both}
+.merge-ghost{animation:pixel-merge .6s ease-in-out both}
+.slot.pop,.slot.merging.pop{animation:pixel-land .6s ease-in-out}
+.score-popup{animation:pixel-score .6s ease-in-out both}
+.touch-feedback{background:#ffeac0;border:2px solid #754a22}
+.stash-target{animation:stash-blink .8s ease-in-out infinite;outline:2px dashed #fff;outline-offset:2px}
+.stage .time-sky .moon{background:#fff0b3;clip-path:polygon(25% 0,75% 0,75% 12.5%,87.5% 12.5%,87.5% 25%,100% 25%,100% 75%,87.5% 75%,87.5% 87.5%,75% 87.5%,75% 100%,25% 100%,25% 87.5%,12.5% 87.5%,12.5% 75%,0 75%,0 25%,12.5% 25%,12.5% 12.5%,25% 12.5%)}
+.stage .time-sky .stars{font-family:Galmuri11,monospace;font-size:12px;animation:pixel-stars 2s ease-in-out infinite}
+html[data-time=night] .app{background-image:linear-gradient(#102440b3,#102440b3),url('assets/art/approved/forest-background.webp')}
+html[data-time=morning] .app{background-image:linear-gradient(#ffe1a933,#ffe1a933),url('assets/art/approved/forest-background.webp')}
+html[data-time=sunset] .app{background-image:linear-gradient(#c96f5555,#c96f5555),url('assets/art/approved/forest-background.webp')}
+.background-creature{width:20px;height:20px;opacity:1;background:none;animation:creature-float 2s ease-in-out infinite}
+.background-creature svg{width:100%;height:100%;display:block;shape-rendering:crispEdges;overflow:visible}
+.background-creatures[data-response=fly] .background-creature{opacity:1}
+.setting input[type=checkbox]{appearance:none;width:24px;height:24px;border:2px solid #805123;background:#fff1d4;flex:none}
+.setting input[type=checkbox]:checked{background:#567b40;box-shadow:inset 0 0 0 4px #fff1d4!important}
+.setting input[type=range]{appearance:none;background:transparent;accent-color:#805123}
+.setting input[type=range]::-webkit-slider-runnable-track{height:8px;background:#c29a61;border:2px solid #805123}
+.setting input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:24px;margin-top:-10px;background:#ffe0a0;border:3px solid #805123;border-radius:0}
+.setting input[type=range]::-moz-range-track{height:8px;background:#c29a61;border:2px solid #805123}
+.setting input[type=range]::-moz-range-thumb{width:16px;height:20px;background:#ffe0a0;border:3px solid #805123;border-radius:0}
+@keyframes animal-breathe{0%,100%{transform:translateY(0)}40%,60%{transform:translateY(-2px)}}
+@keyframes nap-bubble{0%,65%,100%{opacity:0;scale:1;translate:0 0}70%{opacity:1;width:4%;height:4%}80%{opacity:1;width:8%;height:8%}90%{opacity:1;width:6%;height:6%}}
+@keyframes nap-drool{0%,66%,100%{opacity:0;scale:1}73%,85%{opacity:1;scale:1}}
+@keyframes nap-wet{0%,75%,100%{opacity:0;scale:1}85%,93%{opacity:1;scale:1}}
+@keyframes nap-drop{0%,76%,100%{opacity:0;translate:0 0}78%{opacity:1;translate:0 2px}84%{opacity:1;translate:0 6px}90%{opacity:0;translate:0 10px}}
+@keyframes nap-drift{0%,45%,100%{opacity:0;translate:0 2px}52%{opacity:1;translate:0 0}64%{opacity:1;translate:2px -4px}80%{opacity:1;translate:4px -8px}}
+@keyframes pixel-dangle{0%,100%{translate:-4px 0;rotate:0deg}50%{translate:4px 2px;rotate:0deg}}
+@keyframes pixel-land{0%{translate:0 -12px;transform:none;scale:1}33%{translate:0 -8px}66%{translate:0 -4px}100%{translate:0 0}}
+@keyframes pixel-merge{0%{translate:var(--dx) 0;opacity:1;transform:none}33%{translate:0 0;opacity:1}66%,100%{translate:0 -8px;opacity:0}}
+@keyframes pixel-ring{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}33%{opacity:1;transform:translate(-50%,-50%) scale(1)}66%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0}}
+@keyframes pixel-score{0%,100%{opacity:0}16%,83%{opacity:1}}
+@keyframes creature-float{0%,100%{translate:0 0}25%{translate:4px -4px}50%{translate:8px -8px}75%{translate:4px -4px}}
+@keyframes restless{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -2px;rotate:0deg}}
+@keyframes pixel-stars{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes shake{0%,100%{translate:0 0;transform:none}20%,60%{translate:-4px 0}40%,80%{translate:4px 0}}
+@keyframes pop{0%{translate:0 -8px;transform:none}50%{translate:0 -4px}100%{translate:0 0}}
+@keyframes pillow-pop{0%{transform:translateY(-8px)}50%{transform:translateY(-4px)}100%{transform:none}}
+@keyframes sheet-in{0%{transform:translateY(24px);opacity:1}33%{transform:translateY(16px);opacity:1}66%{transform:translateY(8px);opacity:1}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html[data-reduced=true] *,html[data-reduced=true] *::before,html[data-reduced=true] *::after,html[data-sleep-paused=true] .animal *{animation:none!important}
+
+/* 밤 팔레트도 같은 도트 경계를 유지한다. */
+html[data-time=night] .animal-pillow,html[data-time=night] #home>img{filter:brightness(.82) saturate(.85)}
+
+#resultTime:after{content:none!important}
+
+/* 작은 줄에서도 콧방울을 알아볼 수 있게 실제 표시 크기와 머무는 시간을 보장한다. */
+.nap-bubble{--bubble-large:18px;min-width:0;min-height:0;width:6px;height:6px;margin-left:-4px;margin-top:-10px;border-color:#315463;background:#d9f4f7;z-index:4;animation:pixel-visible-bubble 6s ease-in-out var(--idle-phase) infinite}
+.row .nap-bubble{--bubble-large:14px}
+.nap-bubble:after{content:'';position:absolute;width:3px;height:3px;top:2px;left:2px;background:#fff}
+.nap-drool{min-width:3px;min-height:8px;background:#b4e0e9;animation-duration:6s}
+.nap-drop{min-width:4px;min-height:4px;animation-duration:6s}
+.nap-wet{animation-duration:6s}
+[data-idle=yawn] .nap-bubble{animation:pixel-idle-bubble 1.6s ease-in-out both}
+[data-idle=yawn] .animal-face-effects:after{left:var(--face-x);top:var(--face-y);width:8px;height:8px;background:#60350e;border:2px solid #ffe5b7}
+@keyframes pixel-visible-bubble{0%,100%{opacity:0;width:6px;height:6px}10%{opacity:1;width:6px;height:6px}25%{opacity:1;width:10px;height:10px}40%,75%{opacity:1;width:var(--bubble-large);height:var(--bubble-large)}90%{opacity:1;width:10px;height:10px}96%{opacity:0;width:6px;height:6px}}
+@keyframes pixel-idle-bubble{0%{opacity:1;width:10px;height:10px}25%,75%{opacity:1;width:var(--bubble-large);height:var(--bubble-large)}100%{opacity:0;width:6px;height:6px}}

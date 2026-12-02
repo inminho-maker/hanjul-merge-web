@@ -1,0 +1,23 @@
+#shade{position:fixed;inset:0;background:#0009;z-index:30}
+#settingsBtn{z-index:60}
+#pausePanel,.reward-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(420px,92vw);text-align:center;background:none;border:0;padding:12px;color:#fff5dd}
+#pausePanel{display:flex;flex-direction:column;align-items:stretch;gap:16px;width:min(260px,76vw)}
+#pausePanel h2,#pausePanel p{margin:0;text-shadow:0 2px 4px #0008}
+#pausePanel button{height:68px;font-size:20px;padding-bottom:8px}
+.reward-panel .offer-title{display:flex;justify-content:center;flex-wrap:wrap;font-size:20px;margin-bottom:20px;text-shadow:0 2px 4px #0008}
+.reward-panel .offer-note{width:100%;margin:5px 0 0;color:#fff1d0;font-size:13px}
+.reward-panel .offer-title b{color:#ffe7a5;font-size:16px}
+.reward-panel .offer-cards button{height:146px;display:flex;flex-direction:column;gap:12px;padding:12px 5px 20px;font-size:14px;background:transparent url('assets/wood-plank.svg') center/100% 100% no-repeat;border:0}
+.reward-panel .item-icon{font-size:40px;font-weight:900}
+.reward-panel{animation:none}
+.reward-panel .offer-title{color:#fff5dd}
+#playTime{font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#game[inert]{pointer-events:none}
+.row{position:relative}
+#settings::backdrop{background:#0009;backdrop-filter:none}
+
+.app{background-size:100% 100%;background-position:center top}
+.next-tile,.after-tile{filter:drop-shadow(0 5px 2px #66552635)}
+/* 요청한 안내 문구와 줄 제목은 화면에서 숨긴다. 미리보기 구분은 접근성 이름으로 유지한다. */
+.next-group>.eyebrow,.after-group>span,.stage-note,#boardLabel{display:none}
+.board-heading{justify-content:flex-end}

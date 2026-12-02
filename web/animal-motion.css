@@ -1,0 +1,47 @@
+/* 자리와 숫자는 고정하고 몸만 천천히 움직인다. */
+[data-reaction='2'][data-reacting=true] .animal-visual{filter:brightness(1.16)}
+[data-idle=yawn] .animal-face-effects:after{content:'';position:absolute;left:47%;top:40%;width:10%;height:12%;border-radius:50%;background:#694226;border:2px solid #ffd9a2}
+@keyframes reaction-ear{25%{rotate:12deg}65%{rotate:-12deg}100%{rotate:0deg}}
+.animal{display:block;position:relative;isolation:isolate;--breath-height:1.018;--breath-lift:-.6px}
+.animal-visual{position:absolute;inset:auto 0 0;width:100%;aspect-ratio:1;display:block;scale:var(--animal-scale);transform-origin:50% 84%;pointer-events:none}
+.animal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;max-width:none}
+.pose-rest{position:absolute;inset:0}.pose-alternate{visibility:hidden}
+.pose-ready .pose-rest{animation:pose-rest var(--idle-duration) steps(1) var(--idle-phase) infinite}
+.pose-ready .pose-alternate{animation:pose-alternate var(--idle-duration) steps(1) var(--idle-phase) infinite}
+.showcase .pose-ready .pose-rest{animation:none;visibility:hidden}.showcase .pose-ready .pose-alternate{animation:none;visibility:visible}
+.showcase .nap-effect{animation:none;opacity:.8;scale:1}
+@keyframes pose-rest{0%,78%,84%,100%{visibility:visible}75%,81%{visibility:hidden}}
+@keyframes pose-alternate{0%,78%,84%,100%{visibility:hidden}75%,81%{visibility:visible}}
+.slot.pop .pose-rest,.bag-flight .pose-rest,.merge-ghost .pose-rest{animation:none;visibility:visible}
+.slot.pop .pose-alternate,.bag-flight .pose-alternate,.merge-ghost .pose-alternate{animation:none;visibility:hidden}
+.animal-pillow{mask-image:none}
+.animal-body{position:absolute;inset:0;mask-image:linear-gradient(#000 0 57%,transparent 61%)}
+.animal-body>img,.animal-face-effects{transform-origin:50% 66%;animation:animal-breathe var(--breath-duration) ease-in-out var(--breath-phase) infinite}
+.animal-face-effects{position:absolute;inset:0;pointer-events:none}
+.nap-effect{position:absolute;display:block;pointer-events:none}
+.nap-bubble{left:var(--face-x);top:var(--face-y);width:8%;height:8%;margin-left:-8%;margin-top:-8%;border:1px solid #89b6ae;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff9 0 10%,#dbf7ed66 15% 65%,#b4dad477);transform-origin:100% 100%;animation:nap-bubble var(--idle-duration) ease-in-out var(--idle-phase) infinite}
+.nap-drool{left:var(--face-x);top:var(--face-y);width:1.4%;height:max(3%,calc(60% - var(--face-y)));margin-left:-.7%;background:#a7d8df;border-radius:60%;box-shadow:inset 1px 0 #eefeff;transform-origin:top;animation:nap-drool var(--idle-duration) ease-in-out var(--idle-phase) infinite}
+.nap-wet{left:var(--face-x);top:60%;width:8%;height:2.5%;margin-left:-4%;border-radius:50%;background:#90b9bb55;animation:nap-wet var(--idle-duration) ease-in-out var(--idle-phase) infinite;z-index:2}
+.nap-drop{left:var(--face-x);top:var(--face-y);width:1.5%;height:2%;margin-left:-.75%;background:#a7d8df;border-radius:50%;animation:nap-drop var(--idle-duration) ease-in-out var(--idle-phase) infinite}
+@keyframes nap-drop{0%,76%,92%,100%{opacity:0;top:var(--face-y)}78%{opacity:.85;top:var(--face-y)}89%{opacity:.85;top:60%}90%{opacity:0;top:60%}}
+.nap-z{position:absolute;left:56%;top:25%;font-size:clamp(10px,1.8vw,17px);font-weight:800;color:#775132;line-height:1;text-shadow:0 1px #fff3ce;animation:nap-drift 7s linear var(--z-phase) infinite}
+.nap-z>span{position:absolute;opacity:0;animation:nap-letter-one 7s steps(1) var(--z-phase) infinite}.nap-z>span:nth-child(2){animation-name:nap-letter-two}.nap-z>span:nth-child(3){animation-name:nap-letter-three}
+.slot .animal{--breath-height:1.012;--breath-lift:-.3px}.slot .nap-z{font-size:8px;top:25%}
+.quiet .nap-z,.quiet .nap-effect,#bagList .nap-z,#bagList .nap-effect,.bag-flight .nap-z,.bag-flight .nap-effect,.merge-ghost .nap-z,.merge-ghost .nap-effect{display:none}
+.slot.pop .animal-body>img,.slot.pop .animal-face-effects{animation-play-state:paused}.slot.pop .nap-z,.slot.pop .nap-effect{visibility:hidden}
+.slot.pop{animation:animal-land 180ms ease-out}.slot.merging.pop{animation:pillow-pop 260ms ease-out}
+html[data-sleep-paused=true] .animal *{animation-play-state:paused!important}
+html[data-reduced=true] .animal *{animation:none!important}html[data-reduced=true] .nap-z,html[data-reduced=true] .nap-effect{display:none}
+@media(prefers-reduced-motion:reduce){.animal *{animation:none!important}.nap-z,.nap-effect{display:none}}
+@keyframes animal-breathe{0%,100%{transform:scaleY(1) translateY(0)}48%{transform:scaleY(var(--breath-height)) translateY(var(--breath-lift))}}
+@keyframes nap-bubble{0%,65%,100%{opacity:0;scale:0}70%{opacity:.75;scale:.3}80%{opacity:.75;scale:1}87%{opacity:.75;scale:.7}92%{opacity:0;scale:1.05}}
+@keyframes nap-drool{0%,66%,100%{opacity:0;scale:1 .1}73%,85%{opacity:.85;scale:1 1}90%{opacity:0;scale:1 1.1}}
+@keyframes nap-wet{0%,75%,100%{opacity:0;scale:.3}85%,93%{opacity:.7;scale:1}99%{opacity:0}}
+@keyframes nap-drift{0%,45%{opacity:0;translate:0 2px}52%,80%{opacity:.7}98%,100%{opacity:0;translate:4px -7px}}
+@keyframes nap-letter-one{0%,62%,100%{opacity:0}45%{opacity:1}}
+@keyframes nap-letter-two{0%,77%,100%{opacity:0}62%{opacity:1}}
+@keyframes nap-letter-three{0%,100%{opacity:0}77%{opacity:1}}
+@keyframes animal-land{0%{translate:0 -5px}65%{scale:1.025 .97}100%{translate:0 0;scale:1}}
+
+.animal.bag-flight{position:fixed}.animal.merge-ghost{position:absolute}
+

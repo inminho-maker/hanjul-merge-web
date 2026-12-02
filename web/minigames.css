@@ -1,0 +1,101 @@
+/* 놀이 고르기 화면과 미니게임 화면. 본편과 같은 나무 버튼·종이 판·도트 글꼴을 쓴다. */
+:root{--mini-ink:#60350e;--mini-paper:#fff0d5;--mini-grass1:#bfe08a;--mini-grass2:#9ccc5a}
+#modeSelect,#mini{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+.mini-head{display:flex;align-items:center;gap:8px;min-height:44px}
+.mini-head h2{flex:1;margin:0;font-size:17px;color:var(--mini-ink);text-align:center;line-height:1.2;background:#fff2d6d9;border:2px solid var(--mini-ink);padding:6px 4px 7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-head button{flex:none;padding:8px 10px 11px;font-size:13px;color:var(--mini-ink);background:transparent url('assets/art/approved/wood-button.webp') center/100% 100% no-repeat;border:0}
+.mini-head .mini-back{min-width:64px}.mini-head .mini-head-spacer{width:64px;flex:none}
+/* 고르기 카드 */
+.mode-list{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start;padding:2px 2px 8px;-webkit-overflow-scrolling:touch}
+#modeSelect .mode-card{display:grid;justify-items:center;gap:3px;padding:10px 6px 12px;background:var(--mini-paper)!important;border:2px solid var(--mini-ink)!important;color:var(--mini-ink)!important;text-align:center;min-width:0;cursor:pointer;font-weight:400;line-height:1.2;text-shadow:none!important}
+.mode-card img{width:56px;height:56px;object-fit:contain}
+.mode-card .mode-name{font-size:15px;font-weight:700;line-height:1.2}
+.mode-card .mode-tag{font-size:11px;color:#7a5a3a;line-height:1.3;word-break:keep-all}
+.mode-card .mode-best{font-size:11px;color:#8b6a45;margin-top:2px}
+.mode-card .mode-no{font-size:10px;color:#a0845e}
+#modeSelect .mode-card.main{grid-column:1/-1;grid-template-columns:84px 1fr;grid-template-areas:'img name' 'img tag' 'img best';justify-items:start;align-items:center;text-align:left;padding:10px 12px;background:#fff6e3!important;border-width:3px!important}
+#modeSelect .mode-card.main img{grid-area:img;width:76px;height:76px}
+#modeSelect .mode-card.main .mode-name{grid-area:name;font-size:19px}#modeSelect .mode-card.main .mode-tag{grid-area:tag}#modeSelect .mode-card.main .mode-best{grid-area:best}
+.mode-card .mode-pill{display:inline-block;font-size:10px;padding:1px 6px;border:1px solid var(--mini-ink);background:#ffe3ab;margin-left:6px;vertical-align:middle}
+.mode-card:active{translate:0 2px}
+/* 게임 화면 공통 */
+.mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.mini-stats>div{background:var(--mini-paper);border:2px solid var(--mini-ink);color:var(--mini-ink);text-align:center;padding:4px 2px 5px;min-width:0}
+.mini-stats span{display:block;font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-stats b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.mini-stats b.warn{color:#b23b2a}
+.mini-stage{position:relative;flex:1;min-height:200px;overflow:hidden;border:2px solid var(--mini-ink);background:linear-gradient(var(--mini-grass1),var(--mini-grass2));touch-action:none;user-select:none;-webkit-user-select:none}
+.mini-stage canvas{width:100%;height:100%;display:block;touch-action:none}
+.mini-stage img.animal{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.mini-foot{font-size:11px;color:#54391f;text-align:center;margin:0;line-height:1.3;min-height:14px;background:#fff2d6c9;padding:3px 8px 4px;word-break:keep-all}
+.mini-lives{position:absolute;right:8px;top:6px;font-size:18px;color:#b23b2a;z-index:2;pointer-events:none}
+.mini-combo{position:absolute;left:8px;top:6px;font-size:16px;color:#fff;text-shadow:0 2px 0 #5a3a10;z-index:2;pointer-events:none}
+.mini-over{position:absolute;inset:0;background:#18251eb3;display:flex;align-items:center;justify-content:center;z-index:5;padding:12px}
+.mini-over[hidden]{display:none}
+.mini-panel{background:var(--mini-paper);border:3px solid var(--mini-ink);color:var(--mini-ink);width:min(300px,100%);padding:14px 14px 16px;text-align:center;display:flex;flex-direction:column;gap:8px}
+.mini-panel h3{margin:0;font-size:17px;line-height:1.3}
+.mini-panel p{margin:0;font-size:12px;line-height:1.5;color:#6b4a2b;word-break:keep-all}
+.mini-panel .mini-score{font-size:30px;line-height:1.1;margin:2px 0}
+.mini-panel .mini-score small{font-size:13px;margin-left:4px}
+.mini-panel button{padding:10px 10px 13px;font-size:15px;color:var(--mini-ink);background:transparent url('assets/art/approved/wood-button.webp') center/100% 100% no-repeat;border:0}
+.mini-panel .mini-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mini-panel .mini-actions button{font-size:13px;padding:8px 4px 11px}
+/* 효과 */
+.mini-float{position:absolute;white-space:nowrap;font-size:22px;color:#fff;text-shadow:0 2px 0 #5a3a10,0 0 8px #ffb347;pointer-events:none;z-index:4;transform:translate(-50%,-50%);animation:mini-up 1s ease-out forwards}
+@keyframes mini-up{to{transform:translate(-50%,-160%);opacity:0}}
+.mini-burst{position:absolute;width:8px;height:8px;pointer-events:none;z-index:3;animation:mini-burst .6s ease-out forwards}
+@keyframes mini-burst{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.mini-shake{animation:mini-shake .3s ease-out}
+@keyframes mini-shake{20%{translate:-6px 3px}40%{translate:6px -3px}60%{translate:-4px 2px}80%{translate:4px -2px}}
+.mini-pop{animation:mini-pop .4s ease-out}
+@keyframes mini-pop{0%{transform:scale(.6)}50%{transform:scale(1.3)}}
+/* 한 줄 폭발 */
+.mini-zone{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.mini-zone div{display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;font-size:18px;color:#fff;text-shadow:0 2px 0 #5a3a10;opacity:.9}
+.mini-zone div:active{background:#fff3}
+.mini-preview{position:absolute;left:0;right:0;top:0;height:40%;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding-top:8px;pointer-events:none}
+.mini-preview .nxt{width:92px;height:92px;position:relative}.mini-preview .aft{width:50px;height:50px;opacity:.85}
+.mini-preview .lab{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:11px;background:#fff8eacc;padding:1px 8px;white-space:nowrap;color:var(--mini-ink)}
+.mini-preview .gold{outline:3px solid #ffd166;outline-offset:-3px;background:#ffd16633}
+.mini-row{position:absolute;left:8px;right:8px;bottom:52px;height:70px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;justify-content:center;gap:2px;pointer-events:none}
+.mini-row .slot{position:relative;height:70px;max-width:64px;background:#fff4}
+.mini-row .slot.merge{animation:mini-pop .4s ease-out}
+.mini-row .slot.gold{outline:2px solid #ffd166;outline-offset:-2px}
+.mini-danger{position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#ffd166,#ef476f);transform-origin:left;transform:scaleX(0);transition:transform .3s}
+/* 동물 디펜스 */
+.mini-stage.def-stage{display:flex;flex-direction:column;background:#7fb04a}
+.def-top{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:4px;padding:4px 6px;background:#fff2d6d9;border-bottom:2px solid var(--mini-ink);color:var(--mini-ink)}
+.def-stat{position:relative;min-width:0;padding:2px 6px 6px;background:#fff8ea;border:1px solid #c9a06a}
+.def-stat span{display:block;font-size:10px;line-height:1.2;color:#7a5a3a}
+.def-stat b{display:block;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.def-stat.gold b{font-size:17px;color:#8a5a1e}
+.def-stat b.warn{color:#b23b2a}.def-gold.flash{color:#b7791f!important}
+.def-bar{position:absolute;left:4px;right:4px;bottom:2px;height:3px;background:#e2d2b3;--p:0}
+.def-bar:after{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*100%);background:#6f9d4b;transition:width .2s linear}
+.def-bar.red:after{background:#ef476f}
+.def-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.def-wrap canvas{display:block;touch-action:none}
+.def-dock{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr 44px;gap:4px;padding:5px 6px 2px;background:#60350e22}
+.def-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 3px 8px;font-size:12px;line-height:1.15;color:var(--mini-ink);background:transparent url('assets/art/approved/wood-button.webp') center/100% 100% no-repeat;border:0;white-space:nowrap;min-width:0!important;overflow:hidden}
+.def-btn .def-btn-sub{font-size:10px;color:#7a5a3a;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.def-btn:disabled{opacity:.5}
+.def-btn.small{flex-direction:row;padding:6px 10px 9px;font-size:12px;min-height:36px!important}
+.def-btn.def-trash{font-size:18px;padding:4px 0 7px;background:#fff0d5;border:2px solid var(--mini-ink)}
+.def-btn.def-trash.hot{background:#ffd166}.def-btn.def-trash.over{background:#ef476f;color:#fff}
+.def-info{font-size:11px;line-height:1.3;min-height:44px;padding:4px 8px 5px;background:#fff2d6c9;color:#54391f;text-align:center;word-break:keep-all;display:flex;align-items:center;justify-content:center;gap:8px}
+.def-info.say{color:#b23b2a}
+.def-info.card{text-align:left;justify-content:flex-start}
+.def-info.card img{width:36px;height:36px;flex:none}
+.def-card-text{flex:1;min-width:0}.def-card-text b{display:block;font-size:12px}.def-card-text small{display:block;font-size:10px;color:#7a5a3a;line-height:1.3}
+.def-overlay{position:absolute;inset:0;background:#18251eb3;display:flex;align-items:flex-start;justify-content:center;padding:8px;z-index:6;touch-action:pan-y;overflow:auto}
+.def-overlay[hidden]{display:none}
+.def-panel{background:var(--mini-paper);border:3px solid var(--mini-ink);color:var(--mini-ink);width:min(340px,100%);max-height:100%;overflow:auto;padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.def-panel-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.def-panel h3{margin:0;font-size:16px}.def-panel p{margin:0;font-size:11px;color:#6b4a2b;line-height:1.4}
+.def-up-row{display:grid;grid-template-columns:36px 1fr 70px;gap:6px;align-items:center;text-align:left;padding:3px 0;border-bottom:1px dashed #c28b46}
+.def-up-row.dim{opacity:.55}
+.def-up-row img{width:36px;height:36px}.def-up-row b{display:block;font-size:12px}.def-up-row small{display:block;font-size:10px;color:#7a5a3a;line-height:1.3}
+.def-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.def-choice{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 12px;background:#fff6e3;border:2px solid var(--mini-ink);color:var(--mini-ink);font-size:11px;line-height:1.3;word-break:keep-all;min-height:110px}
+.def-choice img{width:44px;height:44px}.def-choice-icon{display:grid;place-items:center;width:44px;height:44px;font-size:24px;background:#ffe3ab;border:2px solid var(--mini-ink)}
+.def-choice:active{translate:0 2px}

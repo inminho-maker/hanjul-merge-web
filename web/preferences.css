@@ -1,0 +1,193 @@
+.time-sky{position:fixed;inset:0;pointer-events:none;z-index:0;background:transparent}.moon,.stars{display:none}[data-time=night] .time-sky{background:#112c5260}[data-time=night] .moon{display:block;position:absolute;right:12%;top:12%;width:32px;height:32px;border-radius:50%;background:#f8efc7;box-shadow:0 0 40px #eaf8ff}[data-time=night] .stars{display:block;color:#fff;position:absolute;top:8%;width:100%;text-align:center;letter-spacing:24px}[data-time=sunset] .time-sky{background:#f9984833}[data-time=morning] .time-sky{background:#ffefba22}
+#preferences{display:grid;gap:8px}#settings .sheet{max-height:80dvh;overflow:auto}#preferences h3{margin:12px 0 0}.setting input[type=range]{max-width:48%;min-height:44px}#preferences select{max-width:65%;min-height:44px}#preferences button{margin:3px}
+[data-font-size=large] .sheet{font-size:1.2em}[data-font-size=small] .sheet{font-size:.9em}[data-large-buttons=true] button:not(.slot){min-height:52px!important}
+[data-background-stopped=true] *,[data-reduced=true] *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[data-decoration='4'] .animal-visual{filter:drop-shadow(0 2px 2px #67b95d)}[data-decoration='8'] .animal-visual{filter:drop-shadow(0 2px 2px #e6a0be)}[data-decoration='12'] .animal-visual{filter:drop-shadow(0 2px 3px #bcb3ed)}[data-decoration='16'] .animal-visual{filter:drop-shadow(0 2px 3px #ffd16a)}
+[data-season=winter] .ground-path{filter:saturate(.6) brightness(1.15)}[data-season=autumn] .ground-path{filter:sepia(.4)}
+@media(orientation:landscape){[data-orientation=landscape] .app{max-width:850px;padding-top:env(safe-area-inset-top);padding-right:max(12px,env(safe-area-inset-right));padding-left:max(12px,env(safe-area-inset-left))}[data-orientation=landscape] .game{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}[data-orientation=landscape] .stats,[data-orientation=landscape] .board,[data-orientation=landscape] .controls{grid-column:1/-1}[data-orientation=landscape] .stage{height:100px;min-height:100px}[data-orientation=landscape] .items{margin:0}[data-orientation=landscape] .bag-summary{align-self:center}[data-orientation=landscape] .top{min-height:36px}[data-orientation=landscape] .board{margin:0}}
+
+.time-sky{z-index:1}.time-sky .moon,.time-sky .stars{z-index:1}
+@media(orientation:landscape){
+html[data-orientation=landscape] .app{height:100dvh;min-height:0;gap:4px;padding:4px 12px 0}
+html[data-orientation=landscape] .top{height:44px;min-height:44px}html[data-orientation=landscape] .brand{min-height:36px;padding:4px 12px;font-size:18px}
+html[data-orientation=landscape] .game{grid-template-columns:30% 35% 35%;grid-template-rows:44px minmax(70px,1fr) 44px 44px;gap:4px 0;min-height:0}
+html[data-orientation=landscape] .stats{grid-column:1/4;grid-row:1;min-height:44px}
+html[data-orientation=landscape] .stage{grid-column:1;grid-row:2;min-height:70px;height:100%;align-items:center}
+html[data-orientation=landscape] .next-tile{width:75px;height:75px}html[data-orientation=landscape] .after-tile{width:48px;height:48px}
+html[data-orientation=landscape] .board{grid-column:2/4;grid-row:2;min-height:70px;height:100%;align-self:end}
+html[data-orientation=landscape] .board-heading{height:16px}html[data-orientation=landscape] .row{min-height:50px}html[data-orientation=landscape] .slot{height:50px}
+html[data-orientation=landscape] .bag-summary{grid-column:1;grid-row:3;margin:0}
+html[data-orientation=landscape] .items:not(.bag-items){grid-column:2;grid-row:3}html[data-orientation=landscape] .bag-items{grid-column:3;grid-row:3}
+html[data-orientation=landscape] .items button{height:44px!important;min-height:44px!important;font-size:11px;padding:0 2px}
+html[data-orientation=landscape] .controls{grid-row:4;grid-column:1/4}html[data-orientation=landscape] .controls button{height:44px;min-height:44px!important}
+html[data-orientation=landscape] #ad-slot{height:50px;min-height:50px;margin-top:12px}html[data-orientation=landscape] .game[hidden]{display:none}
+}
+
+.always-number{display:none;position:absolute;bottom:5%;left:35%;z-index:5;background:#fff8db;color:#352b20;border:1px solid #352b20;border-radius:4px;font-size:14px;padding:1px 4px}[data-numbers=true] .always-number{display:block}
+[data-contrast=true] .stats span,[data-contrast=true] .stats strong,[data-contrast=true] .sheet,[data-contrast=true] #hint{color:#231a10;background-color:#fff8e5}[data-contrast=true] button{outline:2px solid #3f2d18}
+.first-hint{position:absolute;bottom:100%;left:40%;font-size:14px;color:#3c522a;animation:hint-pulse .7s 3}@keyframes hint-pulse{50%{translate:0 5px}}
+.guide-merge img:first-child{animation:guide-approach 2s infinite alternate}@keyframes guide-approach{to{translate:12px 0}}
+[data-font-size=large] .setting,[data-font-size=large] button:not(.slot){font-size:calc(14px * var(--user-font-scale))}
+
+[data-performance=low] .animal *,[data-performance=low] .background-creature{animation:none!important}[data-performance=low] .animal-warp{display:none!important}[data-performance=low] .tile-image{filter:none!important}[data-performance=low] .nap-effect,[data-performance=low] .nap-z{display:none}
+
+.glance-end .animal-visual{rotate:1deg}#next[data-looking=true] .animal-visual{rotate:1deg}[data-time=night] [data-creature="홀씨"],[data-time=day] [data-creature="반딧불이"]{visibility:hidden}
+
+/* 배경 선택 하나가 하늘·땅·패널 색을 함께 정한다. */
+.stage .time-sky{position:absolute;inset:0;z-index:0;background:none;overflow:hidden}
+.stage .time-sky .moon{top:12px;right:20px;width:28px;height:28px}
+.stage .time-sky .stars{top:12px;left:20px;width:55%;letter-spacing:16px}
+html[data-time=night] .app{background-image:linear-gradient(#091a42bb,#102b36aa),url('assets/art/approved/forest-background.webp')}
+html[data-time=morning] .app{background-image:linear-gradient(#ffe1a952,#fff4ce35),url('assets/art/approved/forest-background.webp')}
+html[data-time=day] .app{background-image:linear-gradient(#fff7e500,#fff8e400),url('assets/art/approved/forest-background.webp')}
+html[data-time=sunset] .app{background-image:linear-gradient(#f5836866,#a7474e55),url('assets/art/approved/forest-background.webp')}
+#settings .sheet{padding:16px;max-height:86dvh;overflow:auto}
+#preferences details{border:1px solid #bb9566;border-radius:12px;background:#fff4dc;color:#51391f;padding:0 12px}
+#preferences summary{min-height:48px;display:list-item;align-content:center;font-size:17px;font-weight:bold;cursor:pointer}
+#preferences .setting{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;min-height:48px;padding:8px 0}
+#preferences select{max-width:100%;width:auto;min-height:44px;padding:6px;font-size:14px}
+#preferences button{width:100%;margin:4px 0;min-height:44px}
+#preferences .app-info{display:grid;gap:8px}#preferences .rule-note{font-size:12px}
+#settings .sheet-heading{margin-bottom:12px}
+#settings{background:#fff1d4!important;color:#51391f!important;border:3px solid #a57445;margin:auto;width:min(450px,94vw);border-radius:24px}
+#settings .sheet{background:#fff1d4!important;color:#51391f!important}
+
+/* 좁은 화면에서도 칸의 내용과 반응이 이웃 칸을 침범하지 않게 한다. */
+.app{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:6px}
+.top{min-height:44px;height:44px}.brand{min-height:40px;padding:6px 12px}
+#settingsBtn{width:44px;height:44px;padding:10px;flex:none;display:grid;place-items:center}
+#settingsBtn .item-symbol{width:24px;height:24px;max-width:100%}
+.game{gap:5px;padding-bottom:0}.stats{min-height:44px}.stats>div{padding:4px 3px}
+.stage{min-height:108px;padding:0 0 18px;align-items:flex-end}
+.next-tile{width:100px;height:100px}.after-tile{width:64px;height:64px}.after-group{margin-bottom:0}
+.board,html[data-theme=dark] .board{min-height:154px;flex:none;padding:0 4px}
+.board-heading{height:18px}.row{height:136px;min-height:136px;gap:0;justify-items:center;align-items:center}
+.row .slot,.row button.slot{width:44px;height:68px;min-height:68px;margin:0;min-width:44px;overflow:hidden;border-radius:8px}
+.row .slot.filled .tile-image{width:44px;height:68px;left:0;bottom:0;max-width:44px}
+.row .animal-visual{width:32px;height:32px;left:6px;bottom:5px;scale:1;transform-origin:50% 50%}
+.row .nap-z{display:none}.row .animal-body>img{animation:none}
+.row .glance-end .animal-visual{rotate:0deg}
+.bag-summary{padding:2px 10px;line-height:20px}
+.items button{height:44px}.controls{position:relative;margin-top:18px}.controls button{height:52px;padding:5px}
+.controls button span{margin:0 3px;font-size:16px;line-height:1.2}
+[data-font-size=large] .items button,[data-font-size=large] .controls button{min-height:52px;height:52px}
+[data-font-size=large] .home-menu button{padding:8px 4px;font-size:14px}
+.first-hint{position:absolute;bottom:calc(100% + 2px);left:12px;line-height:16px;font-size:12px!important;background:#fff1d4;color:#51391f;border-radius:5px;padding:0 6px;animation:none}
+#toastArea{height:42px;min-height:42px;position:relative;flex:none}
+#toastArea #toast{position:absolute;inset:0;transform:none;margin:0;width:100%;max-width:none;padding:6px 10px;line-height:1.25;font-size:12px;display:flex;align-items:center;justify-content:center;box-shadow:none}
+#toast:not(.show){visibility:hidden}dialog #toast{position:static;transform:none;max-width:100%;width:auto;margin:8px 0;padding:8px}
+.zone-hint{bottom:0;line-height:16px;background:#fff1d4cc;border-radius:5px;color:#51391f}
+[data-theme=dark] .zone-hint{color:#fff1d4;background:#233d35}
+#ad-slot{margin-top:12px}
+.home-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}.home-menu button{min-width:0;padding:8px 3px;font-size:13px}
+.home>button{width:100%;padding:8px 12px}.home{gap:8px}.home>img{width:130px;height:130px}
+.collection-art .animal-visual{inset:0;width:100%;height:100%;aspect-ratio:auto;scale:.9;transform-origin:center}
+#cardRow .animal-visual{scale:.9!important}#cardRow .animal-body>img{animation:none!important}
+
+.score-popup{transform:none!important;padding:1px 5px;font-size:13px;line-height:16px;animation:score-visible .5s both;white-space:nowrap;overflow:hidden}
+@keyframes score-visible{0%,100%{opacity:0}15%,85%{opacity:1}}
+
+#result .result-animal{animation:none}
+
+.undiscovered .dragon-breath,.undiscovered .nap-z{display:none}
+
+/* 한 줄을 유지하고 실제 동물 수에 따라 그림의 표시 폭을 배분한다. */
+.board,html[data-theme=dark] .board{min-height:132px;padding:0 4px}
+.board-heading{height:30px;min-height:30px;align-items:center}
+#cap,html[data-theme=dark] #cap{display:flex;align-items:center;justify-content:center;min-height:28px;min-width:68px;max-width:100%;padding:4px 12px;box-sizing:border-box;line-height:18px;white-space:nowrap;background:#fff1d4;border:1px solid #ad8650;color:#51391f;border-radius:10px;margin:0}
+.row{height:102px;min-height:102px;grid-template-rows:102px;gap:0;align-items:end;justify-content:center;max-width:100%;width:100%}
+.row .slot,.row button.slot{width:100%;max-width:80px;min-width:0!important;height:102px;min-height:102px;overflow:hidden;border-radius:0}
+.row .slot[hidden]{display:none}
+.row .slot.filled .tile-image{width:100%;max-width:100%;height:102px;left:0;bottom:0}
+.row .animal-visual{width:100%;height:auto;aspect-ratio:1;left:0;bottom:4px;scale:1;transform-origin:center}
+.row .animal-pillow{animation:none}
+.animal:not(.quiet)>.animal-visual>.animal-pillow{animation:animal-breathe var(--breath-duration) ease-in-out var(--breath-phase) infinite}
+.row .animal-pillow{animation:none!important}
+.animal[data-reacting=true]>.animal-visual>.animal-pillow{animation:none!important}
+.animal[data-reaction='3'] .animal-body{transform:none}
+
+/* #153 2026-12-01: 가로 모드를 세로와 같은 순서로 다시 배치. 왼쪽 = 들어올 동물(무대), 오른쪽 = 줄 → 가방 → 아이템 → 방향 버튼. 라벨을 되살려 '다음 동물'과 '내 줄'을 구분한다. */
+@media(orientation:landscape){
+html[data-orientation=landscape] .app{padding:4px 12px 0}
+html[data-orientation=landscape] .game{grid-template-columns:34% 40% 26%;grid-template-rows:44px minmax(0,1fr) 31px 44px 44px;gap:4px 8px;min-height:0;padding-bottom:0}
+html[data-orientation=landscape] .stats{grid-column:1/4;grid-row:1}
+html[data-orientation=landscape] .stage{grid-column:1;grid-row:2/6;height:100%;min-height:0;padding:0;flex-direction:row;align-items:flex-end;justify-content:center;gap:10px}
+html[data-orientation=landscape] .next-tile{width:112px;height:112px;margin:0}
+html[data-orientation=landscape] .after-tile{width:64px;height:64px;margin:0}
+html[data-orientation=landscape] .after-group{margin:0 0 6px;align-self:flex-end}
+html[data-orientation=landscape] .next-group{margin-bottom:6px}
+html[data-orientation=landscape] .next-group>.eyebrow,html[data-orientation=landscape] .after-group>span{display:inline-block;font-size:11px;line-height:14px;padding:2px 8px;margin-bottom:2px;border-radius:10px}
+html[data-orientation=landscape] .next-group>.eyebrow:after,html[data-orientation=landscape] .after-group>span:after{inset:2px;border-radius:8px}
+html[data-orientation=landscape] .landmark{width:44px;height:36px;top:2px}
+html[data-orientation=landscape] .ground-path{left:25%;width:50%;height:calc(100% - 8px)}
+html[data-orientation=landscape] .board{grid-column:2/4;grid-row:2;height:100%;min-height:0;align-self:end;padding:0 4px;display:flex;flex-direction:column;justify-content:flex-end}
+html[data-orientation=landscape] .board-heading{height:20px;min-height:20px;justify-content:space-between;align-items:center;margin:0;padding:0 2px}
+html[data-orientation=landscape] #boardLabel{display:inline;font-size:11px;color:#51391f;background:#fff1d4cc;border-radius:6px;padding:1px 8px;line-height:16px}
+html[data-theme=dark][data-orientation=landscape] #boardLabel{color:#fff1d4;background:#233d35}
+html[data-orientation=landscape] #cap,html[data-theme=dark][data-orientation=landscape] #cap{min-height:20px;line-height:16px;padding:1px 10px;font-size:11px}
+html[data-orientation=landscape] .row{height:76px;min-height:76px;grid-template-rows:76px}
+html[data-orientation=landscape] .row .slot,html[data-orientation=landscape] .row button.slot{height:76px;min-height:76px;max-width:76px}
+html[data-orientation=landscape] .bag-summary{grid-column:2/4;grid-row:3;margin:0;justify-self:center;align-self:center}
+html[data-orientation=landscape] .items:not(.bag-items){grid-column:2;grid-row:4}
+html[data-orientation=landscape] .bag-items{grid-column:3;grid-row:4}
+html[data-orientation=landscape] .controls{grid-column:2/4;grid-row:5;margin:0}
+html[data-orientation=landscape] #ad-slot{margin-top:8px}
+html[data-orientation=landscape] .game.bag-open>.stage{display:none}
+html[data-orientation=landscape] .game.bag-open>#bagDrawer{position:static;bottom:auto;margin:0;grid-column:1;grid-row:2/6;align-self:end;max-height:100%;overflow:hidden;box-sizing:border-box}
+html[data-orientation=landscape] .game.bag-open>#bagDrawer header{min-height:30px;padding:3px 8px 6px}
+html[data-orientation=landscape] .game.bag-open>#bagDrawer #bagList button{height:48px}
+}
+@media(orientation:landscape) and (max-height:380px){
+html[data-orientation=landscape] .top{height:36px;min-height:36px}html[data-orientation=landscape] .brand{min-height:30px;padding:2px 10px;font-size:15px}
+html[data-orientation=landscape] .game{grid-template-rows:40px minmax(0,1fr) 28px 44px 44px;gap:3px 8px}
+html[data-orientation=landscape] .stats{min-height:40px}
+html[data-orientation=landscape] .row{height:60px;min-height:60px;grid-template-rows:60px}
+html[data-orientation=landscape] .row .slot,html[data-orientation=landscape] .row button.slot{height:60px;min-height:60px;max-width:60px}
+html[data-orientation=landscape] .items button,html[data-orientation=landscape] .controls button{height:44px!important;min-height:44px!important}
+html[data-orientation=landscape] .next-tile{width:90px;height:90px}html[data-orientation=landscape] .after-tile{width:52px;height:52px}
+}
+@media(orientation:landscape){
+/* 토스트 띠가 격자의 여섯째 줄을 차지해 줄 영역을 밀어 올리던 문제: 통계 줄 위에 겹쳐 띄운다. */
+html[data-orientation=landscape] #toastArea{grid-column:2/4;grid-row:1;align-self:center;justify-self:center;z-index:3;pointer-events:none;height:42px;min-height:42px;width:100%;margin:0;position:relative}
+}
+
+/* #157 2026-12-01: 아이템과 방향 버튼 사이 여백을 줄이고, 높이 700px 이하 세로 화면에서 방향 버튼이 광고 자리를 덮지 않게 압축한다. */
+.controls{margin-top:6px}
+@media(max-height:700px) and (orientation:portrait){
+.app{padding-top:8px;gap:4px}.game{gap:4px}#ad-slot{margin-top:8px}
+.items button{height:44px!important;min-height:44px!important}
+.controls button{height:48px;min-height:48px}
+.board,html[data-theme=dark] .board{min-height:104px}.board-heading{height:20px;min-height:20px}
+.row{height:84px;min-height:84px;grid-template-rows:84px}.row .slot,.row button.slot{height:84px;min-height:84px}
+.stage{min-height:92px}
+}
+
+/* 2026-12-01 홈: 버튼을 화면 양끝까지 늘리지 않고 글자 크기에 맞는 폭으로 가운데 모은다. */
+.home>button{width:min(100%,272px);min-width:0;padding:11px 18px;font-size:16px}.home .primary{min-width:0}
+.home-menu{width:min(100%,320px);gap:8px}.home-menu button{padding:10px 4px}
+.home>p{max-width:300px}.home h1{margin:2px 0 0}
+
+.home>button#continueBtn,.home>button.primary{width:min(100%,272px)}
+.confirm-dialog .sheet{padding:18px 16px 16px;text-align:center}.confirm-dialog p{margin:0 0 14px;font-size:16px;line-height:1.5}.confirm-dialog .sheet-actions button{height:48px;font-size:16px}
+
+/* #169 2026-12-01: 들어올 동물을 길게 누르면 목덜미를 잡힌 듯 매달려 허둥댄다. */
+.next-tile.held .animal-visual{animation:held-wiggle .25s ease-in-out 1}
+.next-tile.dragging{z-index:20;transition:none;filter:drop-shadow(0 14px 8px #3a2a1040)}
+.next-tile.dragging .animal-visual{transform-origin:50% 8%;animation:drag-dangle .22s ease-in-out infinite alternate;scale:.92}
+@keyframes held-wiggle{0%,100%{rotate:0deg}30%{rotate:-4deg}70%{rotate:4deg}}
+@keyframes drag-dangle{from{rotate:-14deg;translate:-3px 0}to{rotate:14deg;translate:3px 0}}
+html[data-reduced=true] .next-tile.dragging .animal-visual,html[data-reduced=true] .next-tile.held .animal-visual{animation:none}
+
+/* 보관 선택 모드(2026-12-01): 들어올 동물·그다음·줄의 동물 중 하나를 고른다. 줄은 제거 모드와 같은 네온 테두리를 쓴다. */
+.stash-mode .next-group,.stash-mode .after-group{pointer-events:auto}.stash-mode #next,.stash-mode #after{cursor:pointer}
+.stash-mode #next:not(.stash-target),.stash-mode #after:not(.stash-target){opacity:.35}
+.stash-target{position:relative;border-radius:28px;outline:3px dashed #fff;outline-offset:4px;animation:stash-blink 1s ease-in-out infinite}
+.stash-target .animal-visual{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #fffc)}
+@keyframes stash-blink{50%{outline-color:#fff6}}html[data-reduced=true] .stash-target{animation:none}
+#stashBtn.active{filter:brightness(1.12);outline:3px solid #fff8;outline-offset:-3px}
+
+/* 음량은 이름·현재 값 아래에서 전체 폭으로 조절한다. */
+#preferences .volume-setting{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}
+#preferences .volume-setting input[type=range]{grid-column:1 / -1;grid-row:2;width:100%;max-width:none;min-width:0;min-height:44px;margin:0;box-sizing:border-box}
+#preferences .volume-setting output{grid-column:2;grid-row:1;min-width:4ch;text-align:right;font-variant-numeric:tabular-nums}

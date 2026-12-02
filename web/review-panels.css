@@ -1,0 +1,20 @@
+/* 기록과 새 소식도 같은 종이 카드 안에서 읽는다. */
+#records,#news{background:#fff1d4!important;color:#51391f!important}
+#records .sheet,#news .sheet{padding:16px;background:#fff1d4;text-align:left}
+#records h2,#news h2{margin:0 0 16px;font-size:21px;line-height:1.3}
+#records .sheet>button,#news .sheet>button{display:block;width:100%;min-height:44px;margin-top:16px;padding:8px}
+#news p{font-size:14px;line-height:1.6;margin:12px 0}
+.record-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.record-cards section{padding:10px 6px;text-align:center;background:#eeddb7;border:1px solid #c19b67;border-radius:12px;min-width:0}
+.record-cards h3{font-size:14px;margin:0 0 8px}.record-cards strong{display:block;font-size:19px;overflow-wrap:anywhere}
+.record-cards p{font-size:11px;line-height:1.5;margin:8px 0 0}
+#records svg{display:block;width:100%;height:72px;margin:12px 0}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
+.achievement-grid>div{display:flex;gap:8px;align-items:center;padding:10px;background:#e6e1c4;border:1px solid #b2a47d;border-radius:10px}
+.achievement-grid span{font-size:21px;line-height:1;color:#79715d}.achievement-grid strong{font-size:13px;line-height:1.4}
+.achievement-grid [data-earned=true]{background:#dae6b5;border-color:#738c49}.achievement-grid [data-earned=true] span{color:#3c631f}
+.ground-path{border:0;opacity:.82;filter:drop-shadow(0 2px 3px #59582f55)}
+.landmark{background:transparent;filter:sepia(.25) saturate(.8);padding:0}
+
+/* #151 2026-12-01: 기록 그래프에 제목과 점을 붙여 뜻이 보이게 */
+#records .score-trend{margin:12px 0 4px;padding:8px 10px 2px;border:1px dashed #b9a07a;border-radius:12px;background:#fff8ea80}#records .score-trend figcaption{font-size:12px;color:#5e3a20;margin:0 0 2px;text-align:left}#records .score-trend svg{margin:0;height:72px}

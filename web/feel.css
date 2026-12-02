@@ -1,0 +1,22 @@
+/* 손맛 연출 (web/feel.js). 동물 그림(.tile-image)과 줄 판(#board), 화면(#app)에만 붙는 짧은 애니메이션. */
+.tile-image.feel-enter-L{animation:feel-enter-l .32s cubic-bezier(.2,.9,.3,1.15) both}
+.tile-image.feel-enter-R{animation:feel-enter-r .32s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes feel-enter-l{0%{transform:translateX(-70vw) scale(1.2,.9)}70%{transform:translateX(8%) scale(1.18,.84)}100%{transform:none}}
+@keyframes feel-enter-r{0%{transform:translateX(70vw) scale(1.2,.9)}70%{transform:translateX(-8%) scale(1.18,.84)}100%{transform:none}}
+.tile-image.feel-nudge{animation:feel-nudge .3s ease-out var(--feel-delay,0ms) both}
+@keyframes feel-nudge{0%{transform:none}40%{transform:translateX(calc(var(--feel-dir,1)*6px)) scale(1.05,.95)}100%{transform:none}}
+.tile-image.feel-squash-1{animation:feel-squash1 .3s ease-out both}
+@keyframes feel-squash1{0%{transform:scale(1.3,.7)}50%{transform:scale(.9,1.15) translateY(-4px)}100%{transform:none}}
+.tile-image.feel-squash-2{animation:feel-squash2 .38s ease-out both}
+@keyframes feel-squash2{0%{transform:scale(1.45,.6)}40%{transform:scale(.85,1.28) translateY(-10px)}70%{transform:scale(1.1,.92)}100%{transform:none}}
+.tile-image.feel-squash-3{animation:feel-squash3 .4s ease-out both}
+@keyframes feel-squash3{0%{transform:scale(1.7,.5)}35%{transform:scale(.8,1.4) translateY(-18px)}65%{transform:scale(1.14,.88)}100%{transform:none}}
+#board.feel-shake{animation:feel-shake .32s ease-out both}
+@keyframes feel-shake{0%,100%{translate:0 0}15%{translate:calc(var(--feel-amp,6px)*-1) 2px}35%{translate:var(--feel-amp,6px) -2px}55%{translate:calc(var(--feel-amp,6px)*-.6) 1px}75%{translate:calc(var(--feel-amp,6px)*.6) -1px}}
+.feel-flash{position:fixed;inset:0;background:#fff4c8;pointer-events:none;z-index:6;animation:feel-flash .38s ease-out both}
+@keyframes feel-flash{0%{opacity:.9}30%{opacity:.5}100%{opacity:0}}
+.tile-image.feel-cheer{animation:feel-cheer .36s ease-out var(--feel-delay,0ms) both}
+@keyframes feel-cheer{0%{transform:none}40%{transform:translateY(-9px) scale(1.06,.94)}70%{transform:translateY(2px) scale(.98,1.03)}100%{transform:none}}
+#app.feel-thump{animation:feel-thump .3s ease-out both}
+@keyframes feel-thump{0%{transform:scale(1.015)}60%{transform:scale(.995)}100%{transform:none}}
+html[data-reduced=true] .feel-flash{display:none}

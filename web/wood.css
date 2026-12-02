@@ -1,0 +1,18 @@
+/* 판자는 눌려도 모양을 유지하고 아래로 짧게 움직인다. */
+.app{background-image:url('assets/forest-ground-high.webp')}
+.brand,.stats>div,.board{border-width:2px;border-color:#86633c}
+.brand{box-shadow:inset 0 3px #fff9df,0 4px #ad8657}
+.board{background:#fff4ddeb;box-shadow:inset 0 3px #fffce8,0 4px #9f805840}
+body{background:#d6e5ab}
+button:not(.slot),.controls button:first-child,.sheet-actions .primary,.home .primary,#ovContinue button,html[data-theme=dark] button:not(.slot){background:transparent url('assets/wood-plank.svg') center/100% 100% no-repeat;border:0;border-radius:10px;color:#57391f;box-shadow:none;text-shadow:0 1px #ffe0a0;position:relative;font-weight:850;transition:transform 70ms ease,filter 100ms ease}
+button:not(.slot):after,.controls button:first-child:after,.sheet-actions .primary:after,.home .primary:after,html[data-theme=dark] .icon-button:after{display:none}
+button:not(.slot):active:not(:disabled),.controls button:active:not(:disabled){transform:translateY(3px);box-shadow:none;filter:brightness(.96)}
+.controls button{padding-bottom:8px;font-size:18px}.controls button:first-child{color:#57391f}.items button{padding:0 9px 5px;gap:3px;font-size:11px}.items .item-icon,html[data-theme=dark] .item-icon{color:#79502d}.items b{background:#875b32;color:#fff5d9}.icon-button{padding-bottom:5px}.sheet-actions button{padding-bottom:5px}
+.helper button,.app-info button,#googleBtn{padding:8px 16px}.modes button{padding:10px 16px}.modes{gap:5px;background:none;border:0}.modes button[aria-pressed=true]{background:transparent url('assets/wood-plank.svg') center/100% 100% no-repeat;filter:brightness(1.08)}
+button:not(.slot):disabled{filter:grayscale(.3);opacity:.5}
+@media(min-width:700px){.app{background-image:url('assets/forest-ground-high.webp')}}
+html[data-theme=dark] .app{background-image:linear-gradient(#15303b88,#152c2688),url('assets/forest-ground-high.webp')}
+/* 보충 카드: 나무 판자 버튼과 같은 결 */
+.offer{background:#fff6dd99;border-color:#c9a06a}.offer-title,.offer-title b{color:#57391f}.offer-note{color:#8b6a45}
+.offer-cards button{background:transparent url('assets/wood-plank.svg') center/100% 100% no-repeat;border:0;border-radius:10px;color:#57391f;text-shadow:0 1px #ffe0a0;font-weight:850;box-shadow:none}
+.offer-cards button:active{transform:translateY(2px);filter:brightness(.96)}

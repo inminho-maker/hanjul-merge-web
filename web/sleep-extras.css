@@ -1,0 +1,27 @@
+/* 잠꼬대 시안: 동작은 그림 내부에서만, 자리와 숫자는 고정한다. */
+.row .sleep-text{top:19%;right:25%;font-size:9px;animation-name:near-drift}
+.sample .sleep-text{right:23%;top:16%;font-size:15px}
+.gallery.graded-size .sleeper{scale:var(--stage-scale);transform-origin:center bottom}
+@keyframes near-drift{0%{transform:translate(0,2px);opacity:0}12%,65%{opacity:.75}95%,100%{transform:translate(3px,-7px);opacity:0}}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}.sample{background:#fff4d9cf;border-radius:18px;padding:8px;text-align:center}.sample .sleeper{width:100%}.sample small{display:block;font-size:12px;min-height:32px}.effect{position:absolute;pointer-events:none}
+.bubble{left:35%;top:47%;width:12%;height:12%;border:1.5px solid #8ab4ac;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0 9%,#e5faf366 15% 65%,#b4d9dc88);transform-origin:20% 85%;animation:bubble 7.3s ease-in-out var(--delay) infinite}
+@keyframes bubble{0%,20%,92%,100%{transform:scale(0);opacity:0}30%{opacity:.8;transform:scale(.3)}70%{opacity:.8;transform:scale(1)}84%{opacity:.7;transform:scale(.65)}90%{opacity:0;transform:scale(1.1)}}
+.drool{left:35%;top:55%;width:2.6%;height:10%;background:#a9d9df;border-radius:50% 50% 65% 65%;transform-origin:top;animation:drool 9s ease-in-out var(--delay) infinite;box-shadow:inset 1px 0 #efffff}
+.wet{left:29%;top:65%;width:15%;height:5%;border-radius:50%;background:#8cb8b866;filter:blur(.5px);animation:wet 9s ease-in-out var(--delay) infinite}
+@keyframes drool{0%,18%,90%,100%{opacity:0;transform:scaleY(.1)}35%,65%{opacity:.8;transform:scaleY(1)}80%{opacity:0;transform:scaleY(1.1)}}
+@keyframes wet{0%,25%,100%{opacity:0;transform:scale(.3)}65%,80%{opacity:.65;transform:scale(1)}95%{opacity:0}}
+.face-effects{position:absolute;inset:0;pointer-events:none;transform-origin:50% 68%;animation:breathe var(--duration) ease-in-out var(--delay) infinite}
+.bubble{left:var(--anchor-x);top:var(--anchor-y);width:9%;height:9%;margin-left:-9%;margin-top:-9%;transform-origin:100% 100%}
+.drool{left:var(--anchor-x);top:var(--anchor-y);width:1.5%;height:calc(64% - var(--anchor-y));margin-left:-.75%}
+.wet{left:var(--anchor-x);top:64%;width:9%;height:3%;margin-left:-4.5%}
+body.reduced .face-effects{animation:none!important}
+@media(prefers-reduced-motion:reduce){.face-effects{animation:none!important}}
+.twitch .body-wrap img{animation-name:breathe,twitch;animation-duration:var(--duration),13s;animation-delay:var(--delay),var(--delay);animation-composition:add}
+@keyframes twitch{0%,76%,84%,100%{rotate:0deg}78%,82%{rotate:1.2deg}80%{rotate:-1deg}}
+.action-demo{margin-top:20px;background:#fff3dc;border-radius:18px;padding:12px}.action-stage{height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden}.action-stage .sleeper{width:170px}.action-stage.acting .body-wrap img,.action-stage.acting .sleep-text{animation-play-state:paused}.action-stage.acting .sleep-text{visibility:hidden}.action-stage[data-action=land] .sleeper{animation:land 180ms ease-out}.action-stage[data-action=bag] .sleeper{animation:bag-out 280ms ease-out}.action-stage[data-action=merge] .sleeper{animation:merge-demo 260ms ease-out}.action-stage[data-action=merge] .sleeper:nth-child(2){--side:-1}.action-stage .sleeper{--side:1}
+@keyframes land{0%{translate:0 -12px}65%{scale:1.04 .94}100%{translate:0 0;scale:1}}
+@keyframes bag-out{0%{translate:0 65px;scale:.45;opacity:0}70%{translate:0 -3px;scale:1.03;opacity:1}100%{translate:0 0;scale:1}}
+@keyframes merge-demo{0%{translate:calc(var(--side)*-22px) 0}50%{translate:calc(var(--side)*20px) 0;scale:.9 1.04}100%{translate:calc(var(--side)*40px) 0;scale:.8 .92;opacity:0}}
+body.reduced .effect{display:none}body.reduced .sleeper,body.reduced .body-wrap img{animation:none!important}
+@media(prefers-reduced-motion:reduce){.effect{display:none}.sleeper,.body-wrap img{animation:none!important}}
+@media(max-width:440px){.gallery{grid-template-columns:repeat(2,1fr)}.sample .sleep-text{font-size:15px}}

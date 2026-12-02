@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>한줄 합체 · 테스트 입장</title>
+<style>
+:root{color-scheme:light}body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;background:#9ccc5a;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#60350e}
+form{background:#fff0d5;border:3px solid #60350e;border-radius:24px;padding:28px 22px;width:min(320px,86vw);text-align:center;box-shadow:0 8px 0 #4f3a1a55}
+img{width:96px;height:96px;border-radius:24px;margin-bottom:8px}h1{font-size:20px;margin:0 0 6px}p{margin:0 0 16px;font-size:14px;color:#7a5a3a}
+input{width:100%;box-sizing:border-box;font-size:18px;padding:12px 14px;border:2px solid #60350e;border-radius:14px;background:#fff;text-align:center;letter-spacing:.1em}
+button{margin-top:12px;width:100%;font-size:17px;padding:12px;border:0;border-radius:999px;background:#f0b35b;color:#60350e;font-weight:700;box-shadow:0 4px 0 #a9712a}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #a9712a}
+.err{min-height:20px;color:#b23b2a;font-size:14px;margin-top:10px}
+</style></head><body>
+<form id="f" autocomplete="off"><img src="web/assets/icons/icon-192.png" alt=""><h1>한줄 합체</h1><p>테스트 버전입니다. 비밀번호를 넣어 주세요.</p>
+<input id="pw" type="password" inputmode="text" placeholder="비밀번호" aria-label="비밀번호" autofocus><button type="submit">들어가기</button><div class="err" id="err"></div></form>
+<script>
+const KEY='hanjul-gate',HASH='645576c8f40614a68988fa66546c54d0e2abd7e2bb0cd478534d3a9423407f95';
+try{if(localStorage.getItem(KEY)===HASH)location.replace('./web/')}catch(e){}
+async function sha(s){const b=new TextEncoder().encode(s.normalize('NFC'));const d=await crypto.subtle.digest('SHA-256',b);return [...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('pw').value.trim();const err=document.getElementById('err');if(!v){err.textContent='비밀번호를 넣어 주세요.';return}
+try{if(await sha(v)===HASH){localStorage.setItem(KEY,HASH);location.replace('./web/')}else{err.textContent='비밀번호가 달라요.';document.getElementById('pw').select()}}catch(x){err.textContent='이 브라우저에서는 열 수 없어요. 최신 Safari나 Chrome으로 열어 주세요.'}};
+</script></body></html>

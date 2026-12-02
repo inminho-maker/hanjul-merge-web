@@ -1,0 +1,42 @@
+공개 동물 음원 출처 — 2026-12-01
+라이선스: CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+편집: 짧은 구간 추출, 모노44.1kHz, 음량 조절, 양끝 페이드.
+
+animal-01: 병아리 / Technopeasant (CC0 원본 편집) / https://opengameart.org/content/baby-animals-sounds-pack
+animal-03: 기니피그 / Breviceps / https://freesound.org/people/Breviceps/sounds/583078/
+animal-04: 토끼 / kessir / https://freesound.org/people/kessir/sounds/372075/
+animal-05: 고양이 / Technopeasant (CC0 원본 편집) / https://opengameart.org/content/baby-animals-sounds-pack
+animal-06: 여우 / Bpianoholic / https://freesound.org/people/Bpianoholic/sounds/511000/
+animal-08: 강아지 / Technopeasant (CC0 원본 편집) / https://opengameart.org/content/baby-animals-sounds-pack
+animal-09: 펭귄 / AntumDeluge / Bidone / https://opengameart.org/content/penguin-sounds
+animal-11: 양 / AntumDeluge / mikewest / https://opengameart.org/content/sheep-baa
+animal-12: 돼지 / Technopeasant (CC0 원본 편집) / https://opengameart.org/content/baby-animals-sounds-pack
+animal-15: 곰 / AntumDeluge / U.S. Fish & Wildlife Service / https://opengameart.org/content/bear-growls
+
+Baby Animals 묶음 원본 기여자: AGFX, felix.blume, foxen10, Foleyhaven, lolamadeus, AntumDeluge, swiftoid, jsbarrett. 개별 원문 링크는 보관한 baby-animals-sounds-pack.html 참조.
+
+추가 음원 5종 — 2026-12-01
+animal-16: rubberduck / CC0 / https://opengameart.org/content/80-cc0-creature-sfx
+touch-grass: qubodup / CC0 / https://opengameart.org/content/20-rustles-dry-leaves
+touch-wood: rubberduck / CC0 / https://opengameart.org/content/100-cc0-sfx-2
+touch-stone: rubberduck / CC0 / https://opengameart.org/content/100-cc0-sfx-2
+touch-water: rubberduck / CC0 / https://opengameart.org/content/40-cc0-water-splash-slime-sfx
+
+일반 효과음 10종 — Kenney / CC0 / 2026-12-01
+effect-place / https://opengameart.org/content/interface-sounds
+effect-undo / https://opengameart.org/content/interface-sounds
+effect-remove / https://opengameart.org/content/interface-sounds
+effect-reroll / https://opengameart.org/content/interface-sounds
+effect-pick / https://opengameart.org/content/interface-sounds
+effect-offer / https://opengameart.org/content/interface-sounds
+effect-refresh / https://opengameart.org/content/interface-sounds
+effect-button / https://opengameart.org/content/interface-sounds
+effect-stash / https://opengameart.org/content/50-rpg-sound-effects
+effect-take / https://opengameart.org/content/50-rpg-sound-effects
+
+잔디 소스 교체: Delta12 Studio / CC0 / https://opengameart.org/content/rpg-sound-effect-pack
+잔디·나무·돌 소리 고역·피크 완화. 최신 해시: art/approval-20261201/재질음-출처.json
+
+animal-02: Casper AI 햄스터 효과음 / https://www.casper.tw/sound-effects/hamster/
+조건: https://www.casper.tw/sound-effects/license/ 상업 게임 포함 허용. 음원만 재배포·AI 학습 금지. CC0 아님. Powered by Stability AI.
